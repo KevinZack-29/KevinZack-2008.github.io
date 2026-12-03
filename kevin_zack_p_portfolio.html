@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kevin Zack P | Engineering • Game Dev • Design • Light Novels</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Space Grotesk, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind Configuration -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: {
+              950: '#06070a',
+              900: '#0b0d13',
+              850: '#10131c',
+              800: '#161b26',
+              700: '#1f2636',
+            },
+            accent: {
+              cyan: '#06b6d4',
+              indigo: '#6366f1',
+              amber: '#f59e0b',
+              rose: '#f43f5e',
+              emerald: '#10b981'
+            }
+          },
+          animation: {
+            'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'float': 'float 6s ease-in-out infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-10px)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Scrollbar & Subtle Grid Background */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #06070a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1f2636;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #06b6d4;
+    }
+
+    .bg-grid-pattern {
+      background-size: 44px 44px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    }
+
+    .glass-card {
+      background: rgba(16, 19, 28, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .glass-card:hover {
+      border-color: rgba(6, 182, 212, 0.35);
+      box-shadow: 0 12px 40px -12px rgba(6, 182, 212, 0.16);
+    }
+
+    /* Edit Mode Highlighting */
+    body.edit-mode-active [data-editable] {
+      outline: 1.5px dashed #06b6d4;
+      outline-offset: 4px;
+      border-radius: 6px;
+      cursor: text;
+      transition: outline-color 0.2s ease, background-color 0.2s ease;
+    }
+    body.edit-mode-active [data-editable]:hover,
+    body.edit-mode-active [data-editable]:focus {
+      background-color: rgba(6, 182, 212, 0.08);
+      outline-color: #f59e0b;
+    }
+
+    /* Modal Transition */
+    .modal-backdrop {
+      transition: opacity 0.25s ease;
+    }
+    .modal-panel {
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+    }
+  </style>
+</head>
+<body class="bg-obsidian-950 text-slate-200 font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-200 overflow-x-hidden">
+
+  <!-- Ambient Background Glows & Geometric Grid -->
+  <div class="fixed inset-0 bg-grid-pattern pointer-events-none z-0"></div>
+  <div class="fixed top-[-15%] left-[-10%] w-[480px] h-[480px] rounded-full bg-cyan-500/10 blur-[130px] pointer-events-none z-0 animate-pulse-slow"></div>
+  <div class="fixed bottom-[-15%] right-[-10%] w-[520px] h-[520px] rounded-full bg-indigo-600/10 blur-[140px] pointer-events-none z-0 animate-pulse-slow"></div>
+
+  <!-- Edit Mode Top Banner (Hidden by default) -->
+  <div id="editBanner" class="hidden fixed top-0 left-0 right-0 z-50 bg-gradient-to-r from-cyan-600 via-indigo-600 to-cyan-600 text-white px-4 py-2 text-xs sm:text-sm font-medium shadow-lg">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-amber-300 animate-ping"></span>
+        <span><strong>Quick Customize Mode Active:</strong> Click any highlighted text on the page to edit directly.</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="copyPortfolioSnapshot()" class="px-3 py-1 rounded-lg bg-white/15 hover:bg-white/25 transition text-xs font-mono">
+          Copy Updated Bio/Text
+        </button>
+        <button onclick="toggleEditMode()" class="px-3 py-1 rounded-lg bg-obsidian-950/60 hover:bg-obsidian-950 transition text-xs">
+          Done Editing
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation Header -->
+  <header id="navbar" class="sticky top-0 z-40 transition-all duration-300 border-b border-white/5 bg-obsidian-950/80 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        
+        <!-- Brand Monogram Emblem (KZ / Class-Kz) -->
+        <a href="#hero" class="flex items-center gap-3 group focus:outline-none">
+          <div class="relative w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center rounded-xl bg-obsidian-850 border border-white/10 group-hover:border-cyan-400/50 transition-all duration-300 shadow-inner">
+            <!-- Custom Geometric SVG Monogram -->
+            <svg viewBox="0 0 64 64" class="w-7 h-7 sm:w-8 sm:h-8" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="KZ Geometric Monogram">
+              <defs>
+                <linearGradient id="kzGrad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#06b6d4" />
+                  <stop offset="55%" stop-color="#6366f1" />
+                  <stop offset="100%" stop-color="#f59e0b" />
+                </linearGradient>
+              </defs>
+              <!-- Outer Hexagonal Frame -->
+              <polygon points="32,4 56,18 56,46 32,60 8,46 8,18" stroke="url(#kzGrad)" stroke-width="2.5" stroke-linejoin="round" fill="rgba(6,182,212,0.06)"/>
+              <!-- Geometric K -->
+              <path d="M20 20V44M20 32L31 20M24 28L32 44" stroke="#f8fafc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Geometric Z -->
+              <path d="M35 20H46L35 44H46" stroke="#06b6d4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Node Accent -->
+              <circle cx="32" cy="4" r="2.5" fill="#06b6d4"/>
+              <circle cx="32" cy="60" r="2.5" fill="#f59e0b"/>
+            </svg>
+          </div>
+          <div>
+            <span class="font-display font-bold text-lg sm:text-xl tracking-tight text-white block leading-none">
+              Kevin Zack <span class="text-cyan-400">P</span>
+            </span>
+            <span class="font-mono text-[10px] sm:text-xs text-slate-400 tracking-widest uppercase">
+              Class-Kz // Studio
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-1 lg:gap-2" aria-label="Primary Navigation">
+          <a href="#about" data-nav="about" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition">About</a>
+          <a href="#projects" data-nav="projects" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition">Projects</a>
+          <a href="#skills" data-nav="skills" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition">Skills</a>
+          <a href="#roadmap" data-nav="roadmap" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition">Roadmap</a>
+          <a href="#contact" data-nav="contact" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition">Contact</a>
+        </nav>
+
+        <!-- Action CTA & Mobile Hamburger -->
+        <div class="flex items-center gap-2.5">
+          <a href="#projects" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-cyan-500/10 text-cyan-300 border border-cyan-500/30 hover:bg-cyan-500/20 hover:border-cyan-400 transition">
+            <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span>
+            WORK_INDEX
+          </a>
+          <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl bg-obsidian-850 border border-white/10 text-slate-300 hover:text-white hover:border-cyan-400/40 transition">
+            <svg id="menuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+            <svg id="menuIconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-white/5 bg-obsidian-900/95 backdrop-blur-2xl px-4 pt-3 pb-5 space-y-1.5">
+      <a href="#about" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-cyan-400 transition">01. About & Identity</a>
+      <a href="#projects" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-cyan-400 transition">02. Featured Projects & Works</a>
+      <a href="#skills" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-cyan-400 transition">03. Technical & Creative Matrix</a>
+      <a href="#roadmap" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-cyan-400 transition">04. Education & Roadmap</a>
+      <a href="#contact" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-cyan-400 transition">05. Contact & Links</a>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+
+    <!-- ==================== 1. HERO SECTION ==================== -->
+    <section id="hero" class="relative pt-14 pb-20 sm:pt-24 sm:pb-28 lg:pt-28 lg:pb-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        
+        <!-- Left Hero Copy -->
+        <div class="lg:col-span-7 space-y-6 sm:space-y-8">
+          <!-- Status Badge -->
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-obsidian-850 border border-white/10 text-xs font-mono text-slate-300 shadow-sm">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+            </span>
+            <span data-editable>BUILDING SYSTEMS, WORLDS &amp; VISUAL STORIES</span>
+          </div>
+
+          <!-- Primary Headline -->
+          <div class="space-y-3">
+            <p class="font-mono text-sm sm:text-base text-cyan-400 tracking-wide">
+              Hello, I’m
+            </p>
+            <h1 data-editable class="font-display font-bold text-4xl sm:text-6xl lg:text-7xl tracking-tight text-white leading-[1.08]">
+              Kevin Zack <span class="bg-gradient-to-r from-cyan-400 via-indigo-400 to-amber-300 bg-clip-text text-transparent">P</span>
+            </h1>
+            <p data-editable class="font-display font-medium text-base sm:text-xl text-slate-300 pt-1 leading-relaxed">
+              Engineering Student <span class="text-cyan-400 mx-1">•</span> Indie Game Developer <span class="text-indigo-400 mx-1">•</span> Graphic Designer <span class="text-amber-400 mx-1">•</span> Light Novel Author
+            </p>
+          </div>
+
+          <!-- Compelling Intro -->
+          <p data-editable class="text-slate-400 text-base sm:text-lg max-w-2xl leading-relaxed">
+            Bridging low-level software engineering and local AI tooling with interactive narrative design, bold visual branding, and expansive fantasy world-building. Founder of <strong class="text-slate-200 font-semibold">Class-Kz</strong> and creator of <strong class="text-slate-200 font-semibold">KZ POSTERS</strong>.
+          </p>
+
+          <!-- CTA Buttons -->
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#projects" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-semibold text-sm sm:text-base shadow-lg shadow-cyan-500/20 hover:shadow-cyan-500/35 transition-all duration-300 transform hover:-translate-y-0.5">
+              <span>Explore Projects</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+              </svg>
+            </a>
+            <a href="#contact" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-obsidian-850 hover:bg-obsidian-800 text-slate-200 border border-white/10 hover:border-cyan-400/40 font-semibold text-sm sm:text-base transition-all duration-300">
+              <span>Get in Touch</span>
+              <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+              </svg>
+            </a>
+          </div>
+
+          <!-- Quick Discipline Metrics -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-lg">
+            <div>
+              <div class="font-display font-bold text-xl sm:text-2xl text-white">Local AI</div>
+              <div class="font-mono text-xs text-slate-400">C# &amp; Ollama Engine</div>
+            </div>
+            <div>
+              <div class="font-display font-bold text-xl sm:text-2xl text-cyan-400">Class-Kz</div>
+              <div class="font-mono text-xs text-slate-400">Indie Game Studio</div>
+            </div>
+            <div>
+              <div class="font-display font-bold text-xl sm:text-2xl text-amber-400">13+ Ch.</div>
+              <div class="font-mono text-xs text-slate-400">Fantasy Light Novel</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Hero Visual Emblem / Interactive System Card -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="relative w-full max-w-md">
+            <!-- Decorative Outer Glow -->
+            <div class="absolute -inset-1 rounded-3xl bg-gradient-to-tr from-cyan-500/30 via-indigo-500/20 to-amber-500/30 blur-xl opacity-75"></div>
+            
+            <div class="relative glass-card rounded-3xl p-6 sm:p-8 border border-white/10 overflow-hidden animate-float">
+              <!-- Top Terminal Header -->
+              <div class="flex items-center justify-between pb-5 border-b border-white/10">
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+                  <span class="w-3 h-3 rounded-full bg-amber-400/80"></span>
+                  <span class="w-3 h-3 rounded-full bg-emerald-400/80"></span>
+                </div>
+                <span class="font-mono text-xs text-slate-400">kz_identity.core</span>
+              </div>
+
+              <!-- Central Custom Geometric Artwork -->
+              <div class="my-6 flex items-center justify-center">
+                <svg viewBox="0 0 260 220" class="w-full max-w-[250px] h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="coreRing" x1="20" y1="20" x2="240" y2="200" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#06b6d4"/>
+                      <stop offset="50%" stop-color="#6366f1"/>
+                      <stop offset="100%" stop-color="#f59e0b"/>
+                    </linearGradient>
+                    <radialGradient id="centerGlow" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="rgba(6,182,212,0.28)"/>
+                      <stop offset="100%" stop-color="rgba(6,182,212,0)"/>
+                    </radialGradient>
+                  </defs>
+
+                  <circle cx="130" cy="110" r="95" fill="url(#centerGlow)"/>
+                  
+                  <!-- Outer Orbit Rings -->
+                  <circle cx="130" cy="110" r="88" stroke="rgba(255,255,255,0.08)" stroke-width="1" stroke-dasharray="4 6"/>
+                  <circle cx="130" cy="110" r="68" stroke="url(#coreRing)" stroke-width="1.5" stroke-opacity="0.7"/>
+                  
+                  <!-- Sacred Geometry Octagon / Star -->
+                  <polygon points="130,30 186,54 210,110 186,166 130,190 74,166 50,110 74,54" stroke="rgba(99,102,241,0.45)" stroke-width="1.2" fill="rgba(16,19,28,0.65)"/>
+                  <polygon points="130,44 176,110 130,176 84,110" stroke="#06b6d4" stroke-width="1.5" stroke-opacity="0.6" fill="none"/>
+
+                  <!-- Bold Monogram KZ -->
+                  <path d="M96 84V136M96 110L121 84M106 100L123 136" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M135 84H164L135 136H164" stroke="#06b6d4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+
+                  <!-- 4 Discipline Nodes -->
+                  <g>
+                    <circle cx="130" cy="22" r="5" fill="#06b6d4"/>
+                    <text x="130" y="12" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="9">ENG // AI</text>
+                  </g>
+                  <g>
+                    <circle cx="218" cy="110" r="5" fill="#6366f1"/>
+                    <text x="227" y="113" text-anchor="start" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="9">GAMES</text>
+                  </g>
+                  <g>
+                    <circle cx="130" cy="198" r="5" fill="#f59e0b"/>
+                    <text x="130" y="214" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="9">LORE // LN</text>
+                  </g>
+                  <g>
+                    <circle cx="42" cy="110" r="5" fill="#f43f5e"/>
+                    <text x="33" y="113" text-anchor="end" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="9">DESIGN</text>
+                  </g>
+                </svg>
+              </div>
+
+              <!-- System Readout Footer -->
+              <div class="space-y-2 font-mono text-xs bg-obsidian-950/70 rounded-2xl p-4 border border-white/5">
+                <div class="flex justify-between">
+                  <span class="text-slate-500">PRIMARY_STACK:</span>
+                  <span class="text-cyan-300">C# / Python / Unity</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-slate-500">VENTURES:</span>
+                  <span class="text-indigo-300">Class-Kz • KZ POSTERS</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-slate-500">CURRENT_SAGA:</span>
+                  <span class="text-amber-300">Chronicles of Akasha</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== 2. ABOUT & MULTIDISCIPLINARY PILLARS ==================== -->
+    <section id="about" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-5 space-y-4">
+          <div class="font-mono text-xs uppercase tracking-widest text-cyan-400">01 // Multidisciplinary Profile</div>
+          <h2 data-editable class="font-display font-bold text-3xl sm:text-4xl text-white leading-tight">
+            Where Systems Architecture Meets Narrative Art.
+          </h2>
+          <p data-editable class="text-slate-400 text-sm sm:text-base leading-relaxed">
+            As a first-year undergraduate engineering student, I approach creative expression with the same structural rigor as software architecture. Whether designing offline AI pipelines for game engines, directing visual novels, composing high-impact key art, or writing multi-chapter fantasy epics, every project is built to immerse and endure.
+          </p>
+        </div>
+
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+          <!-- Pillar 1 -->
+          <div class="glass-card rounded-2xl p-6 transition-all duration-300">
+            <div class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+              </svg>
+            </div>
+            <h3 class="font-display font-semibold text-lg text-white mb-1.5">Software &amp; Local AI</h3>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              Engineering native desktop tools in C# and Python, integrating local LLMs via Ollama, Roslyn code generation, and 3D asset pipelines.
+            </p>
+          </div>
+
+          <!-- Pillar 2 -->
+          <div class="glass-card rounded-2xl p-6 transition-all duration-300">
+            <div class="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-center text-indigo-400 mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            </div>
+            <h3 class="font-display font-semibold text-lg text-white mb-1.5">Indie Game Development</h3>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              Leading <span class="text-slate-200">Class-Kz</span> to craft narrative-first visual novels and interactive worlds using RouteVN Creator, Unity, and hybrid 2D/3D art.
+            </p>
+          </div>
+
+          <!-- Pillar 3 -->
+          <div class="glass-card rounded-2xl p-6 transition-all duration-300">
+            <div class="w-10 h-10 rounded-xl bg-rose-500/10 border border-rose-500/30 flex items-center justify-center text-rose-400 mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+              </svg>
+            </div>
+            <h3 class="font-display font-semibold text-lg text-white mb-1.5">Graphic &amp; Key Art Design</h3>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              Designing dramatic movie posters, game key art, and typographic compositions under the <span class="text-slate-200">KZ POSTERS</span> creative label.
+            </p>
+          </div>
+
+          <!-- Pillar 4 -->
+          <div class="glass-card rounded-2xl p-6 transition-all duration-300">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+              </svg>
+            </div>
+            <h3 class="font-display font-semibold text-lg text-white mb-1.5">Fantasy World-Building</h3>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              Authoring <span class="text-slate-200">Chronicles of Akasha</span>, an intricate multi-chapter light novel universe rich in lore, politics, and character depth.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. FEATURED PROJECTS & VENTURES ==================== -->
+    <section id="projects" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/5">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div class="space-y-2">
+          <div class="font-mono text-xs uppercase tracking-widest text-cyan-400">02 // Selected Works &amp; Ventures</div>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-white">Featured Projects</h2>
+          <p class="text-slate-400 text-sm sm:text-base max-w-xl">
+            Filter across software engineering, indie game development, graphic design, and original light novel storytelling.
+          </p>
+        </div>
+
+        <!-- Interactive Category Filter Tabs -->
+        <div id="filterTabs" class="flex flex-wrap gap-2" role="tablist" aria-label="Project Categories">
+          <button type="button" data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-cyan-500 text-obsidian-950 font-semibold shadow-md shadow-cyan-500/20 transition">
+            All
+          </button>
+          <button type="button" data-filter="software" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-obsidian-850 text-slate-300 border border-white/10 hover:border-cyan-400/40 hover:text-white transition">
+            Software &amp; AI
+          </button>
+          <button type="button" data-filter="gamedev" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-obsidian-850 text-slate-300 border border-white/10 hover:border-cyan-400/40 hover:text-white transition">
+            Game Dev
+          </button>
+          <button type="button" data-filter="design" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-obsidian-850 text-slate-300 border border-white/10 hover:border-cyan-400/40 hover:text-white transition">
+            Design &amp; Writing
+          </button>
+        </div>
+      </div>
+
+      <!-- Projects Grid (Rendered cleanly & interactively) -->
+      <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Cards injected via JS for clean modal data binding and instant filtering -->
+      </div>
+    </section>
+
+    <!-- ==================== 4. TECHNICAL & CREATIVE SKILLS MATRIX ==================== -->
+    <section id="skills" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/5">
+      <div class="space-y-2 mb-12">
+        <div class="font-mono text-xs uppercase tracking-widest text-cyan-400">03 // Capabilities</div>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-white">Technical &amp; Creative Matrix</h2>
+        <p class="text-slate-400 text-sm sm:text-base max-w-2xl">
+          A cross-disciplinary toolkit spanning native systems development, interactive narrative pipelines, visual composition, and global languages.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        
+        <!-- Skill Category 1: Programming & Engineering -->
+        <div class="glass-card rounded-3xl p-6 sm:p-8">
+          <div class="flex items-center justify-between mb-5">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400 font-mono font-bold text-sm">
+                &lt;/&gt;
+              </div>
+              <h3 class="font-display font-bold text-xl text-white">Programming &amp; Engineering</h3>
+            </div>
+            <span class="font-mono text-xs text-cyan-400/80">SYS_DEV</span>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            <span class="px-3.5 py-2 rounded-xl bg-obsidian-900 border border-white/10 text-sm text-slate-200 font-medium hover:border-cyan-400/50 transition">C#</span>
+            <span class="px-3.5 py-2 rounded-xl bg-obsidian-900 border border-white/10 text-sm text-slate-200 font-medium hover:border-cyan-400/50 transition">Python</span>
+            <span class="px-3.5 py-2 rounded-xl bg-obsidian-900 border border-white/10 text-sm text-slate-200 font-medium hover:border-cyan-400/50 transition">Visual Studio</span>
+            <span class="px-3.5 py-2 rounded-xl bg-obsidian-900 border border-white/10 text-sm text-slate-200 font-medium hover:border-cyan-400/50 transition">Unity</span>
+            <span class="px-3.5 py-2 rounded-xl bg-obsidian-900 border border-white/10 text-sm text-slate-200 font-medium hover:border-cyan-400/50 transition">Roslyn Compiler API</span>
+            <span class="px-3.5 py-2 rounded-xl bg-obsidian-900 border border-white/10 text-sm text-slate-200 font-medium hover:border-cyan-400/50 transition">Local LLM / Ollama Workflows</span>
+            <span class="px-3.5 py-2 rounded-xl bg-obsidian-900 border border-white/10 text-sm text-slate-200 font-medium hover:border-cyan-400/50 transition">Hardware Architecture</span>
+          </div>
+        </div>
+
+        <!-- Skill Category 2: Game & Visual Novel Dev -->
+        <div class="glass-card rounded-3xl p-6 sm:p-8">
+          <div class="flex items-center justify-between mb-5">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-indigo-400 font-mono font-bold text-sm">
+                VN
+              </div>
+              <h3 class="font-display font-bold text-xl text-white">Game &amp; Visual Novel Dev</h3>
+            </div>
+            <span class="font-mono text-xs text-indigo-400/80">INTERACTIVE</span>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            <span class="px-3.5 py-2 rounded-xl bg-obsidian-900 border border-white/10 text-sm text-slate-200 font-medium hover:border-indigo-400/50 transition">RouteVN Creator</span>
+            <span class="px-3.5 py-2 rounded-xl bg-obsidian-900 border border-white/10 text-sm text-slate-200 font-medium hover:border-indigo-400/50 transition">Unity Engine</span>
+            <span class="px-3.5 py-2 rounded-xl bg-obsidian-900 border border-white/10 text-sm text-slate-200 font-medium hover:border-indigo-400/50 transition">Node-Based Narrative Design</span>
+            <span class="px-3.5 py-2 rounded-xl bg-obsidian-900 border border-white/10 text-sm text-slate-200 font-medium hover:border-indigo-400/50 transition">2D Sprite Pipelines</span>
+            <span class="px-3.5 py-2 rounded-xl bg-obsidian-900 border border-white/10 text-sm text-slate-200 font-medium hover:border-indigo-400/50 transition">3D VRoid Asset Integration</span>
+          </div>
+        </div>
+
+        <!-- Skill Category 3: Design & Storytelling -->
+        <div class="glass-card rounded-3xl p-6 sm:p-8">
+          <div class="flex items-center justify-between mb-5">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 font-mono font-bold text-sm">
+                ART
+              </div>
+              <h3 class="font-display font-bold text-xl text-white">Design &amp; Storytelling</h3>
+            </div>
+            <span class="font-mono text-xs text-amber-400/80">CREATIVE</span>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            <span class="px-3.5 py-2 rounded-xl bg-obsidian-900 border border-white/10 text-sm text-slate-200 font-medium hover:border-amber-400/50 transition">Graphic &amp; Poster Design (KZ POSTERS)</span>
+            <span class="px-3.5 py-2 rounded-xl bg-obsidian-900 border border-white/10 text-sm text-slate-200 font-medium hover:border-amber-400/50 transition">UI/UX Prototyping</span>
+            <span class="px-3.5 py-2 rounded-xl bg-obsidian-900 border border-white/10 text-sm text-slate-200 font-medium hover:border-amber-400/50 transition">World-Building</span>
+            <span class="px-3.5 py-2 rounded-xl bg-obsidian-900 border border-white/10 text-sm text-slate-200 font-medium hover:border-amber-400/50 transition">Long-Form Fiction</span>
+            <span class="px-3.5 py-2 rounded-xl bg-obsidian-900 border border-white/10 text-sm text-slate-200 font-medium hover:border-amber-400/50 transition">Dialogue &amp; Scriptwriting</span>
+          </div>
+        </div>
+
+        <!-- Skill Category 4: Languages -->
+        <div class="glass-card rounded-3xl p-6 sm:p-8">
+          <div class="flex items-center justify-between mb-5">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 font-mono font-bold text-sm">
+                語
+              </div>
+              <h3 class="font-display font-bold text-xl text-white">Languages</h3>
+            </div>
+            <span class="font-mono text-xs text-emerald-400/80">MULTILINGUAL</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="p-3.5 rounded-2xl bg-obsidian-900/90 border border-white/10 flex items-center justify-between">
+              <span class="text-sm font-semibold text-white">English</span>
+              <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-300">Fluent / Literary</span>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-obsidian-900/90 border border-white/10 flex items-center justify-between">
+              <span class="text-sm font-semibold text-white">Tamil</span>
+              <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-300">Native</span>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-obsidian-900/90 border border-white/10 flex items-center justify-between">
+              <span class="text-sm font-semibold text-white">Japanese</span>
+              <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-cyan-500/15 text-cyan-300">Conversational (WIP)</span>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-obsidian-900/90 border border-white/10 flex items-center justify-between">
+              <span class="text-sm font-semibold text-white">Chinese</span>
+              <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-cyan-500/15 text-cyan-300">Conversational (WIP)</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== 5. EDUCATION & ROADMAP TIMELINE ==================== -->
+    <section id="roadmap" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/5">
+      <div class="space-y-2 mb-12">
+        <div class="font-mono text-xs uppercase tracking-widest text-cyan-400">04 // Trajectory</div>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-white">Education &amp; Roadmap Timeline</h2>
+        <p class="text-slate-400 text-sm sm:text-base max-w-2xl">
+          Academic foundations in engineering paired with a structured multi-year roadmap for independent studio releases and AI tooling.
+        </p>
+      </div>
+
+      <div class="relative pl-6 sm:pl-8 border-l-2 border-white/10 space-y-10 max-w-4xl">
+        
+        <!-- Timeline Node 1 -->
+        <div class="relative">
+          <span class="absolute -left-[33px] sm:-left-[41px] top-1.5 w-4 h-4 rounded-full bg-cyan-400 ring-4 ring-cyan-500/20"></span>
+          <div class="glass-card rounded-2xl p-6 sm:p-7">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="font-mono text-xs font-semibold px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
+                CURRENT // YEAR 01
+              </span>
+              <span class="font-mono text-xs text-slate-400">Undergraduate Engineering</span>
+            </div>
+            <h3 data-editable class="font-display font-bold text-xl text-white mb-2">
+              First-Year Undergraduate Engineering Student
+            </h3>
+            <p data-editable class="text-slate-400 text-sm sm:text-base leading-relaxed mb-4">
+              Building core analytical and computational foundations across <strong class="text-slate-200">Python Programming</strong>, <strong class="text-slate-200">Engineering Physics</strong>, and <strong class="text-slate-200">Electrical &amp; Electronics Engineering</strong> while actively shipping creative and software projects.
+            </p>
+            <div class="flex flex-wrap gap-2 font-mono text-xs text-slate-300">
+              <span class="px-2.5 py-1 rounded-lg bg-obsidian-950 border border-white/10">Python</span>
+              <span class="px-2.5 py-1 rounded-lg bg-obsidian-950 border border-white/10">Engineering Physics</span>
+              <span class="px-2.5 py-1 rounded-lg bg-obsidian-950 border border-white/10">Electrical &amp; Electronics</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Timeline Node 2 -->
+        <div class="relative">
+          <span class="absolute -left-[33px] sm:-left-[41px] top-1.5 w-4 h-4 rounded-full bg-indigo-500 ring-4 ring-indigo-500/20"></span>
+          <div class="glass-card rounded-2xl p-6 sm:p-7">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="font-mono text-xs font-semibold px-3 py-1 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
+                PHASE 02 // STUDIO LAUNCHES
+              </span>
+              <span class="font-mono text-xs text-slate-400">Class-Kz &amp; Creative Works</span>
+            </div>
+            <h3 data-editable class="font-display font-bold text-xl text-white mb-2">
+              Indie Visual Novel Releases &amp; Saga Expansion
+            </h3>
+            <p data-editable class="text-slate-400 text-sm sm:text-base leading-relaxed">
+              Polishing and publishing <strong class="text-slate-200">Adio</strong> on itch.io under <strong class="text-slate-200">Class-Kz</strong>, expanding <strong class="text-slate-200">Chronicles of Akasha</strong> beyond Chapter 13, and growing <strong class="text-slate-200">KZ POSTERS</strong> key art commissions and visual showcases.
+            </p>
+          </div>
+        </div>
+
+        <!-- Timeline Node 3 -->
+        <div class="relative">
+          <span class="absolute -left-[33px] sm:-left-[41px] top-1.5 w-4 h-4 rounded-full bg-amber-400 ring-4 ring-amber-500/20"></span>
+          <div class="glass-card rounded-2xl p-6 sm:p-7">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="font-mono text-xs font-semibold px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                PHASE 03 // SYSTEMS &amp; AI TOOLING
+              </span>
+              <span class="font-mono text-xs text-slate-400">Long-Term Vision</span>
+            </div>
+            <h3 data-editable class="font-display font-bold text-xl text-white mb-2">
+              KzOmni Engine Prototype &amp; Systems Programming
+            </h3>
+            <p data-editable class="text-slate-400 text-sm sm:text-base leading-relaxed">
+              Advancing into deeper systems programming, hardware-software co-design, and bringing the <strong class="text-slate-200">KzOmni Engine</strong> architectural blueprint to life—empowering solo developers with privacy-first, offline local-LLM co-creation for Unity and Godot.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== 6. CONTACT & SOCIAL LINKS ==================== -->
+    <section id="contact" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        
+        <!-- Left Contact Info & Brand Channels -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="space-y-2">
+            <div class="font-mono text-xs uppercase tracking-widest text-cyan-400">05 // Connect</div>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-white">Let’s Build &amp; Create Together</h2>
+            <p data-editable class="text-slate-400 text-sm sm:text-base leading-relaxed">
+              Interested in collaborating on indie game development, custom poster &amp; key art design, local AI workflows, or discussing light novel world-building? Reach out directly.
+            </p>
+          </div>
+
+          <!-- Social & Brand Directory -->
+          <div class="space-y-3 pt-2">
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="glass-card flex items-center justify-between p-4 rounded-2xl group transition">
+              <div class="flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center text-rose-400">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                  </svg>
+                </div>
+                <div>
+                  <div class="font-display font-semibold text-white group-hover:text-rose-300 transition">KZ POSTERS — Instagram</div>
+                  <div class="font-mono text-xs text-slate-400">Movie Posters, Key Art &amp; Visuals</div>
+                </div>
+              </div>
+              <svg class="w-4 h-4 text-slate-500 group-hover:text-white group-hover:translate-x-1 transition" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+              </svg>
+            </a>
+
+            <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="glass-card flex items-center justify-between p-4 rounded-2xl group transition">
+              <div class="flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-slate-500/15 border border-white/15 flex items-center justify-center text-white">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="font-display font-semibold text-white group-hover:text-cyan-300 transition">KZ POSTERS — X (Twitter)</div>
+                  <div class="font-mono text-xs text-slate-400">Design Drops &amp; Creative Updates</div>
+                </div>
+              </div>
+              <svg class="w-4 h-4 text-slate-500 group-hover:text-white group-hover:translate-x-1 transition" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+              </svg>
+            </a>
+
+            <a href="https://itch.io" target="_blank" rel="noopener noreferrer" class="glass-card flex items-center justify-between p-4 rounded-2xl group transition">
+              <div class="flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-indigo-400">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="font-display font-semibold text-white group-hover:text-indigo-300 transition">Class-Kz — itch.io</div>
+                  <div class="font-mono text-xs text-slate-400">Indie Games &amp; Visual Novels (Adio)</div>
+                </div>
+              </div>
+              <svg class="w-4 h-4 text-slate-500 group-hover:text-white group-hover:translate-x-1 transition" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+              </svg>
+            </a>
+
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="glass-card flex items-center justify-between p-4 rounded-2xl group transition">
+              <div class="flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
+                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="font-display font-semibold text-white group-hover:text-cyan-300 transition">GitHub</div>
+                  <div class="font-mono text-xs text-slate-400">Software Architecture &amp; Code Repositories</div>
+                </div>
+              </div>
+              <svg class="w-4 h-4 text-slate-500 group-hover:text-white group-hover:translate-x-1 transition" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Interactive Contact Form -->
+        <div class="lg:col-span-7">
+          <div class="glass-card rounded-3xl p-6 sm:p-8 lg:p-10 border border-white/10">
+            <h3 class="font-display font-bold text-2xl text-white mb-2">Send a Direct Message</h3>
+            <p class="text-slate-400 text-sm mb-6">
+              Fill out the form below to start a conversation regarding engineering, game development, or design commissions.
+            </p>
+
+            <form id="contactForm" class="space-y-5" novalidate>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="senderName" class="block font-mono text-xs uppercase tracking-wider text-slate-400 mb-2">Your Name</label>
+                  <input type="text" id="senderName" name="senderName" required placeholder="e.g. Alex Mercer"
+                    class="w-full px-4 py-3 rounded-xl bg-obsidian-950/90 border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition" />
+                </div>
+                <div>
+                  <label for="senderEmail" class="block font-mono text-xs uppercase tracking-wider text-slate-400 mb-2">Email Address</label>
+                  <input type="email" id="senderEmail" name="senderEmail" required placeholder="alex@example.com"
+                    class="w-full px-4 py-3 rounded-xl bg-obsidian-950/90 border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition" />
+                </div>
+              </div>
+
+              <div>
+                <label for="inquiryTopic" class="block font-mono text-xs uppercase tracking-wider text-slate-400 mb-2">Topic / Discipline</label>
+                <select id="inquiryTopic" name="inquiryTopic"
+                  class="w-full px-4 py-3 rounded-xl bg-obsidian-950/90 border border-white/10 text-white text-sm focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition">
+                  <option value="Software & AI Collaboration">Software Engineering &amp; Local AI (KzOmni)</option>
+                  <option value="Class-Kz Game Dev">Indie Game Dev / Visual Novel (Class-Kz)</option>
+                  <option value="KZ POSTERS Design">Poster &amp; Key Art Design (KZ POSTERS)</option>
+                  <option value="Chronicles of Akasha">Light Novel / Writing Inquiry</option>
+                  <option value="General Hello">General Networking</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="senderMessage" class="block font-mono text-xs uppercase tracking-wider text-slate-400 mb-2">Message</label>
+                <textarea id="senderMessage" name="senderMessage" rows="4" required placeholder="Tell me about your project, idea, or collaboration..."
+                  class="w-full px-4 py-3 rounded-xl bg-obsidian-950/90 border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition resize-y"></textarea>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
+                <button type="submit" class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-semibold text-sm shadow-lg shadow-cyan-500/20 transition-all duration-300">
+                  <span>Transmit Message</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+                  </svg>
+                </button>
+                <span class="font-mono text-xs text-slate-500">Response within 24–48h</span>
+              </div>
+            </form>
+
+            <!-- Instant UI Confirmation Feedback Box -->
+            <div id="formConfirmation" class="hidden mt-6 p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-200 text-sm flex items-start gap-3">
+              <svg class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+              <div>
+                <div class="font-semibold text-white">Message Dispatched Successfully!</div>
+                <p id="confirmationText" class="text-xs sm:text-sm text-emerald-200/90 mt-0.5">
+                  Thank you for reaching out to Kevin Zack P. Your message has been logged.
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="relative z-10 border-t border-white/10 bg-obsidian-950/90 py-10 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-lg bg-obsidian-850 border border-white/10 flex items-center justify-center font-display font-bold text-xs text-cyan-400">
+          KZ
+        </div>
+        <div class="text-xs sm:text-sm text-slate-400">
+          © <span id="currentYear">2026</span> <strong class="text-slate-200">Kevin Zack P</strong> • Class-Kz &amp; KZ POSTERS. All rights reserved.
+        </div>
+      </div>
+
+      <!-- Quick Customize / Edit Mode Toggle -->
+      <div class="flex items-center gap-3">
+        <button id="editModeToggleBtn" type="button" onclick="toggleEditMode()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-obsidian-850 hover:bg-obsidian-800 border border-white/10 hover:border-cyan-400/40 text-xs font-mono text-slate-300 hover:text-cyan-300 transition">
+          <svg class="w-3.5 h-3.5 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+          </svg>
+          <span id="editBtnLabel">Edit Mode / Quick Customize</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== PROJECT DETAIL MODAL ==================== -->
+  <div id="projectModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <!-- Backdrop -->
+    <div id="modalBackdrop" onclick="closeProjectModal()" class="modal-backdrop fixed inset-0 bg-obsidian-950/85 backdrop-blur-md opacity-0"></div>
+    
+    <!-- Modal Content Card -->
+    <div id="modalPanel" class="modal-panel relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-obsidian-900 border border-white/15 shadow-2xl p-6 sm:p-8 opacity-0 scale-95">
+      <!-- Top Visual Banner -->
+      <div id="modalHeaderBanner" class="relative h-36 sm:h-44 rounded-2xl mb-6 overflow-hidden flex items-end p-5 border border-white/10">
+        <div id="modalArtwork" class="absolute inset-0"></div>
+        <div class="relative z-10 flex items-center justify-between w-full">
+          <span id="modalCategoryBadge" class="font-mono text-xs font-semibold px-3 py-1 rounded-full bg-obsidian-950/80 backdrop-blur-md text-cyan-300 border border-white/15">
+            CATEGORY
+          </span>
+          <button type="button" onclick="closeProjectModal()" aria-label="Close modal" class="p-2 rounded-xl bg-obsidian-950/80 hover:bg-obsidian-800 text-slate-300 hover:text-white border border-white/15 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Title & Subtitle -->
+      <div class="space-y-1.5 mb-5">
+        <div id="modalRole" class="font-mono text-xs text-cyan-400 uppercase tracking-wider">Role / Venture</div>
+        <h3 id="modalTitle" class="font-display font-bold text-2xl sm:text-3xl text-white">Project Title</h3>
+      </div>
+
+      <!-- Expanded Overview -->
+      <div class="space-y-4 text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+        <p id="modalOverview"></p>
+      </div>
+
+      <!-- Key Highlights -->
+      <div class="mb-6">
+        <h4 class="font-mono text-xs uppercase tracking-wider text-slate-400 mb-3">Key Highlights &amp; Architecture</h4>
+        <ul id="modalHighlights" class="space-y-2.5 text-sm text-slate-300">
+          <!-- Populated dynamically -->
+        </ul>
+      </div>
+
+      <!-- Tech & Creative Stack Tags -->
+      <div class="pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
+        <div id="modalTags" class="flex flex-wrap gap-2">
+          <!-- Populated dynamically -->
+        </div>
+        <button type="button" onclick="closeProjectModal()" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-semibold transition">
+          Close Details
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification (for Copy / Edit Feedback) -->
+  <div id="toastNotification" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-2xl bg-obsidian-850 border border-cyan-400/40 text-slate-100 text-xs sm:text-sm shadow-2xl">
+    <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+    <span id="toastMessage">Action completed.</span>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    // 1. Project & Venture Dataset
+    const projectsData = [
+      {
+        id: 'kzomni-engine',
+        title: 'KzOmni Engine',
+        subtitle: 'Offline Local-LLM AI Co-Creator Blueprint',
+        category: 'software',
+        categoryLabel: 'Software & AI',
+        status: 'Architectural Blueprint',
+        accentGradient: 'from-cyan-500/25 via-indigo-600/20 to-obsidian-900',
+        badgeColor: 'text-cyan-300 border-cyan-500/30 bg-cyan-500/10',
+        shortDesc: 'Architectural blueprint for an offline, local-LLM-powered AI co-creator tool built with C#, WPF/WinUI 3, Ollama, Roslyn, and AssimpNet to streamline Unity and Godot development workflows.',
+        overview: 'KzOmni Engine is designed to give solo indie developers and small studios a privacy-first, zero-latency AI assistant that runs entirely on local hardware. By combining local LLM orchestration via Ollama with C# Roslyn syntax tree generation and AssimpNet 3D asset inspection, KzOmni bridges natural-language design intent directly into engine-ready scripts and scene hierarchies for Unity and Godot.',
+        highlights: [
+          '100% offline local inference pipeline powered by Ollama with structured context injection.',
+          'Automated C# script generation, refactoring, and static validation via the Roslyn Compiler API.',
+          '3D model validation, mesh metadata extraction, and format conversion powered by AssimpNet.',
+          'Modern native Windows desktop shell engineered with C# and WPF / WinUI 3.'
+        ],
+        tags: ['C#', 'WPF / WinUI 3', 'Ollama', 'Roslyn', 'AssimpNet', 'Unity & Godot'],
+        svgArt: `
+          <svg viewBox="0 0 400 180" class="w-full h-full object-cover" fill="none">
+            <rect width="400" height="180" fill="#0b0f19"/>
+            <circle cx="320" cy="40" r="90" fill="rgba(6,182,212,0.16)"/>
+            <circle cx="80" cy="150" r="80" fill="rgba(99,102,241,0.16)"/>
+            <g stroke="rgba(6,182,212,0.35)" stroke-width="1.2">
+              <rect x="40" y="38" width="90" height="44" rx="8" fill="rgba(16,19,28,0.85)"/>
+              <rect x="155" y="68" width="95" height="44" rx="8" fill="rgba(16,19,28,0.85)" stroke="#06b6d4"/>
+              <rect x="275" y="34" width="85" height="40" rx="8" fill="rgba(16,19,28,0.85)"/>
+              <rect x="275" y="106" width="85" height="40" rx="8" fill="rgba(16,19,28,0.85)"/>
+              <path d="M130 60H155M250 85L275 54M250 95L275 126" stroke="#06b6d4" stroke-dasharray="3 3"/>
+            </g>
+            <text x="85" y="64" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono" font-size="10">OLLAMA_LLM</text>
+            <text x="202" y="94" text-anchor="middle" fill="#22d3ee" font-family="JetBrains Mono" font-size="11" font-weight="bold">KzOmni CORE</text>
+            <text x="317" y="58" text-anchor="middle" fill="#cbd5e1" font-family="JetBrains Mono" font-size="10">ROSLYN C#</text>
+            <text x="317" y="130" text-anchor="middle" fill="#cbd5e1" font-family="JetBrains Mono" font-size="10">ASSIMP 3D</text>
+          </svg>
+        `
+      },
+      {
+        id: 'class-kz-studio',
+        title: 'Class-Kz',
+        subtitle: 'Independent Game Development Studio',
+        category: 'gamedev',
+        categoryLabel: 'Game Dev',
+        status: 'Active Studio',
+        accentGradient: 'from-indigo-500/25 via-purple-600/20 to-obsidian-900',
+        badgeColor: 'text-indigo-300 border-indigo-500/30 bg-indigo-500/10',
+        shortDesc: 'Independent game development studio focused on narrative-driven interactive experiences and visual novels (built with RouteVN Creator, Unity, and custom 2D/3D asset pipelines), targeting itch.io releases.',
+        overview: 'Founded by Kevin Zack P, Class-Kz is an indie game studio dedicated to crafting atmospheric, story-rich visual novels and interactive experiences. Combining expressive character writing with hybrid 2D sprite workflows and 3D VRoid environment pipelines, Class-Kz emphasizes emotional resonance, stylized UI presentation, and accessible releases on itch.io.',
+        highlights: [
+          'End-to-end production pipeline uniting RouteVN Creator, Unity, and custom UI skins.',
+          'Hybrid character workflow blending 2D illustrated expressions with 3D VRoid character models.',
+          'Structured branching narrative architecture with state-tracked player choices.',
+          'Focused publishing roadmap targeting polished indie releases on itch.io.'
+        ],
+        tags: ['Class-Kz', 'RouteVN Creator', 'Unity', '2D/3D Pipeline', 'itch.io'],
+        svgArt: `
+          <svg viewBox="0 0 400 180" class="w-full h-full object-cover" fill="none">
+            <rect width="400" height="180" fill="#0c0e18"/>
+            <polygon points="200,18 350,90 200,162 50,90" stroke="rgba(99,102,241,0.4)" stroke-width="1.5" fill="rgba(99,102,241,0.08)"/>
+            <polygon points="200,36 315,90 200,144 85,90" stroke="#818cf8" stroke-width="1.5" fill="rgba(16,19,28,0.8)"/>
+            <text x="200" y="95" text-anchor="middle" fill="#ffffff" font-family="Space Grotesk" font-size="22" font-weight="bold" letter-spacing="2">CLASS-KZ</text>
+            <text x="200" y="115" text-anchor="middle" fill="#a5b4fc" font-family="JetBrains Mono" font-size="9">INTERACTIVE NARRATIVE STUDIO</text>
+          </svg>
+        `
+      },
+      {
+        id: 'adio-visual-novel',
+        title: 'Adio — Visual Novel',
+        subtitle: 'Original Narrative Visual Novel',
+        category: 'gamedev',
+        categoryLabel: 'Game Dev',
+        status: 'In Development',
+        accentGradient: 'from-violet-500/25 via-cyan-500/20 to-obsidian-900',
+        badgeColor: 'text-violet-300 border-violet-500/30 bg-violet-500/10',
+        shortDesc: 'Narrative visual novel combining expressive 2D character art, 3D environment/character pipelines, and branching dialogue systems.',
+        overview: 'Adio is an original visual novel currently in active development under Class-Kz. Designed around meaningful dialogue choices and atmospheric pacing, Adio integrates custom 2D character portraits, 3D-assisted backgrounds and VRoid character assets, and bespoke interface typography to deliver a cinematic reading and gameplay experience.',
+        highlights: [
+          'Node-based branching dialogue trees with reactive character affinity and route flags.',
+          'Seamless fusion of 2D expressive sprite overlays and 3D-rendered scenic backdrops.',
+          'Custom HUD, dialogue box typography, and atmospheric audio cues.',
+          'Built with RouteVN Creator and Unity workflows for smooth desktop distribution.'
+        ],
+        tags: ['Visual Novel', 'RouteVN Creator', 'VRoid 3D', 'Branching Narrative', '2D Art'],
+        svgArt: `
+          <svg viewBox="0 0 400 180" class="w-full h-full object-cover" fill="none">
+            <rect width="400" height="180" fill="#0b0d15"/>
+            <circle cx="200" cy="85" r="65" fill="rgba(139,92,246,0.18)"/>
+            <rect x="45" y="118" width="310" height="44" rx="10" fill="rgba(16,19,28,0.9)" stroke="rgba(167,139,250,0.45)"/>
+            <rect x="60" y="106" width="76" height="20" rx="6" fill="#6366f1"/>
+            <text x="98" y="119" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono" font-size="9" font-weight="bold">ADIO // VN</text>
+            <line x1="62" y1="138" x2="290" y2="138" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>
+            <line x1="62" y1="148" x2="215" y2="148" stroke="#64748b" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        `
+      },
+      {
+        id: 'kz-posters',
+        title: 'KZ POSTERS',
+        subtitle: 'Graphic Design & Key Art Brand',
+        category: 'design',
+        categoryLabel: 'Design & Writing',
+        status: 'Active Brand',
+        accentGradient: 'from-rose-500/25 via-amber-500/20 to-obsidian-900',
+        badgeColor: 'text-rose-300 border-rose-500/30 bg-rose-500/10',
+        shortDesc: 'Graphic design brand producing bold movie posters, game key art, character posters, and promotional visual compositions (active on Instagram & X).',
+        overview: 'KZ POSTERS is Kevin Zack P’s dedicated graphic design identity focused on high-impact visual storytelling. Specializing in theatrical movie posters, game key art, character spotlights, and kinetic typography, KZ POSTERS blends dramatic lighting, layered textures, and bold compositional hierarchy across Instagram and X.',
+        highlights: [
+          'Original theatrical movie poster concepts and alternate key art compositions.',
+          'Character-centric promotional posters with custom title treatments and lighting effects.',
+          'Visual branding and key art direction supporting Class-Kz and Chronicles of Akasha.',
+          'Active portfolio showcase engaging audiences across Instagram and X.'
+        ],
+        tags: ['KZ POSTERS', 'Key Art', 'Typography', 'Movie Posters', 'Instagram & X'],
+        svgArt: `
+          <svg viewBox="0 0 400 180" class="w-full h-full object-cover" fill="none">
+            <rect width="400" height="180" fill="#110b10"/>
+            <circle cx="290" cy="90" r="75" fill="rgba(244,63,94,0.2)"/>
+            <rect x="135" y="16" width="130" height="148" rx="8" fill="#18121a" stroke="#f43f5e" stroke-width="1.5"/>
+            <polygon points="200,36 242,106 158,106" fill="rgba(245,158,11,0.25)" stroke="#f59e0b" stroke-width="1.2"/>
+            <text x="200" y="132" text-anchor="middle" fill="#ffffff" font-family="Space Grotesk" font-size="14" font-weight="bold" letter-spacing="1.5">KZ POSTERS</text>
+            <text x="200" y="148" text-anchor="middle" fill="#fda4af" font-family="JetBrains Mono" font-size="8">KEY ART // VISUAL LAB</text>
+          </svg>
+        `
+      },
+      {
+        id: 'chronicles-of-akasha',
+        title: 'Chronicles of Akasha',
+        subtitle: 'Original Fantasy Light Novel Series (13+ Chapters)',
+        category: 'design',
+        categoryLabel: 'Design & Writing',
+        status: 'Ongoing Series',
+        accentGradient: 'from-amber-500/25 via-orange-600/20 to-obsidian-900',
+        badgeColor: 'text-amber-300 border-amber-500/30 bg-amber-500/10',
+        shortDesc: 'Ongoing multi-chapter original fantasy light novel series (13+ chapters) featuring rich world-building and character arcs (Aaron Zack, Lily Zack, Queen Scarlett Zack, the Heptarete, and Heptamartia).',
+        overview: 'Chronicles of Akasha is an expansive original fantasy light novel series spanning 13+ chapters and counting. Set in a meticulously constructed world shaped by ancient orders and royal intrigue, the narrative follows Aaron Zack, Lily Zack, and Queen Scarlett Zack amidst the tensions between the Heptarete and Heptamartia.',
+        highlights: [
+          '13+ published/drafted chapters featuring serialized arcs, dramatic cliffhangers, and deep lore.',
+          'Ensemble cast anchored by Aaron Zack, Lily Zack, and Queen Scarlett Zack.',
+          'Intricate geopolitical and metaphysical world-building centered on the Heptarete and Heptamartia.',
+          'Accompanied by custom character key art and cover typography designed via KZ POSTERS.'
+        ],
+        tags: ['Light Novel', '13+ Chapters', 'World-Building', 'Chronicles of Akasha', 'Fantasy Lore'],
+        svgArt: `
+          <svg viewBox="0 0 400 180" class="w-full h-full object-cover" fill="none">
+            <rect width="400" height="180" fill="#100e09"/>
+            <circle cx="200" cy="90" r="78" stroke="rgba(245,158,11,0.35)" stroke-width="1" stroke-dasharray="4 4"/>
+            <polygon points="200,24 252,58 252,122 200,156 148,122 148,58" stroke="#f59e0b" stroke-width="1.5" fill="rgba(245,158,11,0.08)"/>
+            <text x="200" y="86" text-anchor="middle" fill="#fef3c7" font-family="Space Grotesk" font-size="16" font-weight="bold" letter-spacing="1">CHRONICLES OF</text>
+            <text x="200" y="108" text-anchor="middle" fill="#fbbf24" font-family="Space Grotesk" font-size="20" font-weight="bold" letter-spacing="3">AKASHA</text>
+            <text x="200" y="132" text-anchor="middle" fill="#d97706" font-family="JetBrains Mono" font-size="8.5">13+ CHAPTERS // ORIGINAL LN</text>
+          </svg>
+        `
+      }
+    ];
+
+    // 2. Render Project Cards
+    const projectsGrid = document.getElementById('projectsGrid');
+
+    function renderProjects(filter = 'all') {
+      const filtered = filter === 'all'
+        ? projectsData
+        : projectsData.filter(p => p.category === filter);
+
+      projectsGrid.innerHTML = filtered.map(project => `
+        <article class="glass-card rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-300 group">
+          <div>
+            <!-- Custom SVG Artwork Banner -->
+            <div class="relative h-44 w-full overflow-hidden border-b border-white/10 bg-obsidian-900">
+              ${project.svgArt}
+              <div class="absolute top-3 left-3">
+                <span class="font-mono text-[11px] font-semibold px-3 py-1 rounded-full border backdrop-blur-md ${project.badgeColor}">
+                  ${project.categoryLabel}
+                </span>
+              </div>
+              <div class="absolute top-3 right-3">
+                <span class="font-mono text-[10px] px-2.5 py-1 rounded-full bg-obsidian-950/80 text-slate-300 border border-white/10">
+                  ${project.status}
+                </span>
+              </div>
+            </div>
+
+            <!-- Card Body -->
+            <div class="p-6">
+              <div class="font-mono text-xs text-slate-400 mb-1">${project.subtitle}</div>
+              <h3 class="font-display font-bold text-xl text-white group-hover:text-cyan-300 transition mb-3">
+                ${project.title}
+              </h3>
+              <p class="text-slate-400 text-sm leading-relaxed line-clamp-3">
+                ${project.shortDesc}
+              </p>
+            </div>
+          </div>
+
+          <!-- Card Footer: Tags & View Details CTA -->
+          <div class="px-6 pb-6 pt-2 space-y-4">
+            <div class="flex flex-wrap gap-1.5">
+              ${project.tags.slice(0, 4).map(tag => `
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-obsidian-950/80 text-slate-300 border border-white/5">
+                  ${tag}
+                </span>
+              `).join('')}
+            </div>
+
+            <button type="button" onclick="openProjectModal('${project.id}')"
+              class="w-full py-2.5 px-4 rounded-xl bg-white/5 hover:bg-cyan-500/15 text-slate-200 hover:text-cyan-300 border border-white/10 hover:border-cyan-400/40 font-mono text-xs font-semibold flex items-center justify-center gap-2 transition">
+              <span>View Details</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+              </svg>
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // Initialize Projects Grid
+    renderProjects('all');
+
+    // 3. Category Filter Tabs Logic
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => {
+          b.classList.remove('active', 'bg-cyan-500', 'text-obsidian-950', 'font-semibold', 'shadow-md', 'shadow-cyan-500/20');
+          b.classList.add('bg-obsidian-850', 'text-slate-300', 'border', 'border-white/10');
+        });
+        btn.classList.add('active', 'bg-cyan-500', 'text-obsidian-950', 'font-semibold', 'shadow-md', 'shadow-cyan-500/20');
+        btn.classList.remove('bg-obsidian-850', 'text-slate-300', 'border', 'border-white/10');
+
+        const selectedFilter = btn.getAttribute('data-filter');
+        renderProjects(selectedFilter);
+      });
+    });
+
+    // 4. Interactive Project Detail Modal
+    const modal = document.getElementById('projectModal');
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const modalPanel = document.getElementById('modalPanel');
+
+    function openProjectModal(projectId) {
+      const project = projectsData.find(p => p.id === projectId);
+      if (!project) return;
+
+      document.getElementById('modalArtwork').innerHTML = project.svgArt;
+      document.getElementById('modalCategoryBadge').textContent = `${project.categoryLabel} • ${project.status}`;
+      document.getElementById('modalRole').textContent = project.subtitle;
+      document.getElementById('modalTitle').textContent = project.title;
+      document.getElementById('modalOverview').textContent = project.overview;
+
+      document.getElementById('modalHighlights').innerHTML = project.highlights.map(item => `
+        <li class="flex items-start gap-2.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 mt-2 shrink-0"></span>
+          <span>${item}</span>
+        </li>
+      `).join('');
+
+      document.getElementById('modalTags').innerHTML = project.tags.map(tag => `
+        <span class="font-mono text-xs px-3 py-1 rounded-lg bg-obsidian-950 text-cyan-300 border border-cyan-500/25">
+          ${tag}
+        </span>
+      `).join('');
+
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+
+      requestAnimationFrame(() => {
+        modalBackdrop.classList.remove('opacity-0');
+        modalPanel.classList.remove('opacity-0', 'scale-95');
+        modalPanel.classList.add('opacity-100', 'scale-100');
+      });
+    }
+
+    function closeProjectModal() {
+      modalBackdrop.classList.add('opacity-0');
+      modalPanel.classList.remove('opacity-100', 'scale-100');
+      modalPanel.classList.add('opacity-0', 'scale-95');
+
+      setTimeout(() => {
+        modal.classList.add('hidden');
+        document.body.style.overflow = '';
+      }, 220);
+    }
+
+    // Close modal on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+        closeProjectModal();
+      }
+    });
+
+    // 5. Mobile Navigation Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIconOpen = document.getElementById('menuIconOpen');
+    const menuIconClose = document.getElementById('menuIconClose');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      menuIconOpen.classList.toggle('hidden', !isHidden);
+      menuIconClose.classList.toggle('hidden', isHidden);
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuIconOpen.classList.remove('hidden');
+        menuIconClose.classList.add('hidden');
+      });
+    });
+
+    // 6. Active Scroll Indicator on Navigation
+    const sections = ['about', 'projects', 'skills', 'roadmap', 'contact'];
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    window.addEventListener('scroll', () => {
+      let currentSection = '';
+      const scrollPos = window.scrollY + 140;
+
+      sections.forEach(secId => {
+        const el = document.getElementById(secId);
+        if (el && scrollPos >= el.offsetTop && scrollPos < el.offsetTop + el.offsetHeight) {
+          currentSection = secId;
+        }
+      });
+
+      navLinks.forEach(link => {
+        const target = link.getAttribute('data-nav');
+        if (target === currentSection) {
+          link.classList.add('text-cyan-400', 'bg-cyan-500/10');
+          link.classList.remove('text-slate-300');
+        } else {
+          link.classList.remove('text-cyan-400', 'bg-cyan-500/10');
+          link.classList.add('text-slate-300');
+        }
+      });
+    });
+
+    // 7. Interactive Contact Form Confirmation
+    const contactForm = document.getElementById('contactForm');
+    const formConfirmation = document.getElementById('formConfirmation');
+    const confirmationText = document.getElementById('confirmationText');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nameInput = document.getElementById('senderName').value.trim();
+      const emailInput = document.getElementById('senderEmail').value.trim();
+      const topicInput = document.getElementById('inquiryTopic').value;
+      const msgInput = document.getElementById('senderMessage').value.trim();
+
+      if (!nameInput || !emailInput || !msgInput) {
+        showToast('Please complete your name, email, and message before sending.');
+        return;
+      }
+
+      confirmationText.textContent = `Thanks, ${nameInput}! Your inquiry regarding "${topicInput}" has been recorded. Kevin Zack P will reply to ${emailInput} soon.`;
+      formConfirmation.classList.remove('hidden');
+      contactForm.reset();
+      showToast('Message transmitted successfully!');
+    });
+
+    // 8. Edit Mode / Quick Customize Feature
+    let isEditMode = false;
+    const editBanner = document.getElementById('editBanner');
+    const editBtnLabel = document.getElementById('editBtnLabel');
+
+    function toggleEditMode() {
+      isEditMode = !isEditMode;
+      document.body.classList.toggle('edit-mode-active', isEditMode);
+      editBanner.classList.toggle('hidden', !isEditMode);
+
+      const editableNodes = document.querySelectorAll('[data-editable]');
+      editableNodes.forEach(node => {
+        node.setAttribute('contenteditable', isEditMode ? 'true' : 'false');
+      });
+
+      editBtnLabel.textContent = isEditMode ? 'Exit Edit Mode' : 'Edit Mode / Quick Customize';
+      showToast(isEditMode ? 'Quick Customize enabled — click any highlighted text to edit.' : 'Changes saved in view.');
+    }
+
+    function copyPortfolioSnapshot() {
+      const editableTexts = Array.from(document.querySelectorAll('[data-editable]'))
+        .map(el => el.innerText.trim())
+        .join('\n\n');
+
+      const tempTextarea = document.createElement('textarea');
+      tempTextarea.value = `Kevin Zack P — Portfolio Snapshot\n\n${editableTexts}`;
+      document.body.appendChild(tempTextarea);
+      tempTextarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Updated portfolio text copied to clipboard!');
+      } catch (err) {
+        showToast('Could not copy automatically. Please select and copy text.');
+      }
+      document.body.removeChild(tempTextarea);
+    }
+
+    // 9. Non-intrusive Toast Helper
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toastNotification');
+      const toastMsg = document.getElementById('toastMessage');
+      toastMsg.textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3400);
+    }
+  </script>
+</body>
+</html>
