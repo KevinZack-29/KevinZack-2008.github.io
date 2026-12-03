@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kevin Zack P — Software Architect, Game Dev &amp; Storyteller</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#09090D',
+            surface: '#111218',
+            card: '#161822',
+            border: '#242736',
+            cyanAccent: '#38BDF8',
+            violetAccent: '#A78BFA',
+            amberAccent: '#FBBF24',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #09090D;
+      color: #F4F4F6;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.08), transparent 35%),
+        radial-gradient(circle at 85% 30%, rgba(167, 139, 250, 0.08), transparent 35%);
+    }
+    .grid-bg {
+      background-size: 40px 40px;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    }
+    .glass-panel {
+      background: rgba(22, 24, 34, 0.72);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .editable-active [data-editable] {
+      outline: 1px dashed #38BDF8;
+      outline-offset: 4px;
+      border-radius: 4px;
+      cursor: text;
+    }
+    .editable-active [data-editable]:focus {
+      outline: 2px solid #A78BFA;
+      background: rgba(56, 189, 248, 0.08);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-cyanAccent/30 selection:text-white">
+
+  <!-- Navigation -->
+  <header class="sticky top-0 z-40 glass-panel border-b border-white/5">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-3 group">
+        <!-- Geometric KZ / Class-Kz Emblem -->
+        <svg class="w-9 h-9 text-cyanAccent transition-transform duration-300 group-hover:scale-105" viewBox="0 0 48 48" fill="none">
+          <polygon points="24,3 43,14 43,34 24,45 5,34 5,14" stroke="currentColor" stroke-width="2" fill="rgba(56,189,248,0.08)" />
+          <path d="M16 15V33M16 24L25 15M20 20L26 33" stroke="#F4F4F6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M27 16H35L27 32H35" stroke="#A78BFA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <div>
+          <span class="font-display font-bold tracking-tight text-white text-lg">KEVIN ZACK P</span>
+          <span class="hidden sm:inline-block ml-2 text-xs font-mono text-cyanAccent/90 px-2 py-0.5 rounded bg-cyanAccent/10 border border-cyanAccent/20">CLASS-KZ</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm text-zinc-400">
+        <a href="#projects" class="hover:text-white transition-colors">Work &amp; Worlds</a>
+        <a href="#disciplines" class="hover:text-white transition-colors">Disciplines</a>
+        <a href="#roadmap" class="hover:text-white transition-colors">Trajectory</a>
+        <a href="#contact" class="px-4 py-1.5 rounded-full bg-white text-obsidian font-medium hover:bg-cyanAccent transition-colors">Connect</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <main id="top" class="grid-bg">
+    <section class="max-w-6xl mx-auto px-6 pt-20 pb-24 md:pt-28 md:pb-32">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-mono text-zinc-300">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span data-editable>Engineering Student • Founder of Class-Kz &amp; KZ POSTERS</span>
+          </div>
+
+          <h1 data-editable class="font-display text-4xl sm:text-6xl font-bold tracking-tight text-white leading-[1.08]">
+            Architecting <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyanAccent via-violetAccent to-amberAccent">local AI systems</span>, indie games &amp; original worlds.
+          </h1>
+
+          <p data-editable class="text-zinc-400 text-lg leading-relaxed max-w-2xl">
+            I’m <strong class="text-white font-medium">Kevin Zack P</strong>—a multidisciplinary builder bridging C# and Python software engineering, visual novel and Unity development, poster design, and long-form fantasy storytelling.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#projects" class="px-6 py-3 rounded-lg bg-cyanAccent text-obsidian font-semibold text-sm hover:bg-sky-300 transition-colors">
+              Explore Portfolio
+            </a>
+            <a href="#contact" class="px-6 py-3 rounded-lg bg-card border border-border text-zinc-200 font-medium text-sm hover:border-zinc-500 transition-colors">
+              Get in Touch
+            </a>
+          </div>
+        </div>
+
+        <!-- Geometric Identity Card -->
+        <div class="lg:col-span-5">
+          <div class="glass-panel rounded-2xl p-6 sm:p-8 relative overflow-hidden">
+            <div class="absolute -right-12 -top-12 w-44 h-44 rounded-full bg-violetAccent/10 blur-2xl"></div>
+            <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-6">
+              <span class="font-mono text-xs text-zinc-400">SYSTEM // IDENTITY_MATRIX</span>
+              <span class="font-mono text-xs text-cyanAccent">v2026.12</span>
+            </div>
+
+            <div class="space-y-4 font-mono text-sm">
+              <div class="p-3.5 rounded-xl bg-obsidian/70 border border-white/5 flex items-center justify-between">
+                <span class="text-zinc-400">01. Software &amp; AI</span>
+                <span class="text-cyanAccent">KzOmni Engine</span>
+              </div>
+              <div class="p-3.5 rounded-xl bg-obsidian/70 border border-white/5 flex items-center justify-between">
+                <span class="text-zinc-400">02. Indie Studio</span>
+                <span class="text-violetAccent">Class-Kz / Adio</span>
+              </div>
+              <div class="p-3.5 rounded-xl bg-obsidian/70 border border-white/5 flex items-center justify-between">
+                <span class="text-zinc-400">03. Visual Design</span>
+                <span class="text-amberAccent">KZ POSTERS</span>
+              </div>
+              <div class="p-3.5 rounded-xl bg-obsidian/70 border border-white/5 flex items-center justify-between">
+                <span class="text-zinc-400">04. Light Novel</span>
+                <span class="text-emerald-400">Akasha (Ch. 13+)</span>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-zinc-400">
+              <span>Languages: EN • TA • JA • ZH</span>
+              <span class="text-zinc-300">Solo Creator</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio Showcase -->
+    <section id="projects" class="max-w-6xl mx-auto px-6 py-20 border-t border-white/5">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-widest text-cyanAccent mb-2">Selected Works</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Engineering, Games &amp; Creative IP</h2>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="flex flex-wrap gap-2" id="filter-bar">
+          <button data-filter="all" class="filter-btn active px-4 py-2 rounded-lg text-xs font-mono bg-white text-obsidian font-semibold transition-all">All</button>
+          <button data-filter="software" class="filter-btn px-4 py-2 rounded-lg text-xs font-mono bg-card text-zinc-400 border border-border hover:text-white transition-all">Software &amp; AI</button>
+          <button data-filter="gamedev" class="filter-btn px-4 py-2 rounded-lg text-xs font-mono bg-card text-zinc-400 border border-border hover:text-white transition-all">Game Dev</button>
+          <button data-filter="creative" class="filter-btn px-4 py-2 rounded-lg text-xs font-mono bg-card text-zinc-400 border border-border hover:text-white transition-all">Design &amp; Writing</button>
+        </div>
+      </div>
+
+      <!-- Cards Grid -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="projects-grid">
+        <!-- Project 1: KzOmni Engine -->
+        <article data-category="software" class="project-card glass-panel rounded-2xl p-6 flex flex-col justify-between hover:border-cyanAccent/50 transition-all group">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-2.5 py-1 rounded text-[11px] font-mono bg-cyanAccent/10 text-cyanAccent border border-cyanAccent/20">SOFTWARE ARCHITECTURE</span>
+              <span class="font-mono text-xs text-zinc-500">C# • Ollama • Roslyn</span>
+            </div>
+            <h3 data-editable class="font-display text-xl font-bold text-white mb-2 group-hover:text-cyanAccent transition-colors">KzOmni Engine</h3>
+            <p data-editable class="text-sm text-zinc-400 leading-relaxed mb-6">
+              An offline-first AI co-creator desktop blueprint built with C#, WinUI 3/WPF, Ollama, Roslyn, and AssimpNet to accelerate Unity and Godot asset and code pipelines locally.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-white/5 flex items-center justify-between">
+            <span class="text-xs font-mono text-zinc-400">Local LLM Workflow</span>
+            <button onclick="openModal('kzomni')" class="text-xs font-mono text-cyanAccent hover:underline">Inspect Blueprint →</button>
+          </div>
+        </article>
+
+        <!-- Project 2: Adio (Visual Novel) -->
+        <article data-category="gamedev" class="project-card glass-panel rounded-2xl p-6 flex flex-col justify-between hover:border-violetAccent/50 transition-all group">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-2.5 py-1 rounded text-[11px] font-mono bg-violetAccent/10 text-violetAccent border border-violetAccent/20">VISUAL NOVEL</span>
+              <span class="font-mono text-xs text-zinc-500">RouteVN • VRoid</span>
+            </div>
+            <h3 data-editable class="font-display text-xl font-bold text-white mb-2 group-hover:text-violetAccent transition-colors">Adio — Campus Narrative</h3>
+            <p data-editable class="text-sm text-zinc-400 leading-relaxed mb-6">
+              An original visual novel crafted in RouteVN Creator starring university protagonist Adio and Ichika—blending high-resolution 2D protagonist art with stylized VRoid 3D supporting cast members.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-white/5 flex items-center justify-between">
+            <span class="text-xs font-mono text-zinc-400">Class-Kz Production</span>
+            <button onclick="openModal('adio')" class="text-xs font-mono text-violetAccent hover:underline">View Details →</button>
+          </div>
+        </article>
+
+        <!-- Project 3: Class-Kz Studio -->
+        <article data-category="gamedev" class="project-card glass-panel rounded-2xl p-6 flex flex-col justify-between hover:border-violetAccent/50 transition-all group">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-2.5 py-1 rounded text-[11px] font-mono bg-violetAccent/10 text-violetAccent border border-violetAccent/20">INDIE GAME STUDIO</span>
+              <span class="font-mono text-xs text-zinc-500">Unity • itch.io</span>
+            </div>
+            <h3 data-editable class="font-display text-xl font-bold text-white mb-2 group-hover:text-violetAccent transition-colors">Class-Kz</h3>
+            <p data-editable class="text-sm text-zinc-400 leading-relaxed mb-6">
+              Independent game studio identity anchored by a custom geometric monogram encoded with my initials, built for lean solo releases on itch.io before scaling to Steam.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-white/5 flex items-center justify-between">
+            <span class="text-xs font-mono text-zinc-400">Brand &amp; Pipeline</span>
+            <button onclick="openModal('classkz')" class="text-xs font-mono text-violetAccent hover:underline">Studio Profile →</button>
+          </div>
+        </article>
+
+        <!-- Project 4: KZ POSTERS -->
+        <article data-category="creative" class="project-card glass-panel rounded-2xl p-6 flex flex-col justify-between hover:border-amberAccent/50 transition-all group">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-2.5 py-1 rounded text-[11px] font-mono bg-amberAccent/10 text-amberAccent border border-amberAccent/20">GRAPHIC DESIGN</span>
+              <span class="font-mono text-xs text-zinc-500">IG • X (@KZ POSTERS)</span>
+            </div>
+            <h3 data-editable class="font-display text-xl font-bold text-white mb-2 group-hover:text-amberAccent transition-colors">KZ POSTERS</h3>
+            <p data-editable class="text-sm text-zinc-400 leading-relaxed mb-6">
+              A dedicated visual design brand producing high-contrast cinematic movie posters, game key art, character spotlights, and promotional graphics across social platforms.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-white/5 flex items-center justify-between">
+            <span class="text-xs font-mono text-zinc-400">Key Art &amp; Typography</span>
+            <button onclick="openModal('posters')" class="text-xs font-mono text-amberAccent hover:underline">Design Focus →</button>
+          </div>
+        </article>
+
+        <!-- Project 5: Akasha Light Novel -->
+        <article data-category="creative" class="project-card glass-panel rounded-2xl p-6 flex flex-col justify-between hover:border-emerald-400/50 transition-all group md:col-span-2 lg:col-span-2">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-2.5 py-1 rounded text-[11px] font-mono bg-emerald-400/10 text-emerald-400 border border-emerald-400/20">FANTASY LIGHT NOVEL SERIES</span>
+              <span class="font-mono text-xs text-zinc-500">12 Chapters Complete • Ch. 13 In Progress</span>
+            </div>
+            <h3 data-editable class="font-display text-xl font-bold text-white mb-2 group-hover:text-emerald-400 transition-colors">Chronicles of Akasha</h3>
+            <p data-editable class="text-sm text-zinc-400 leading-relaxed mb-6">
+              An ongoing original fantasy light novel series set in the world of Akasha, following Aaron Zack, Lily Zack, and Queen Scarlett Zack amid the ideological clash between the Heptarete and the Heptamartia.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-white/5 flex items-center justify-between">
+            <span class="text-xs font-mono text-zinc-400">Original World-Building &amp; Lore</span>
+            <button onclick="openModal('akasha')" class="text-xs font-mono text-emerald-400 hover:underline">Explore Lore →</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Disciplines & Stack -->
+    <section id="disciplines" class="max-w-6xl mx-auto px-6 py-20 border-t border-white/5">
+      <div class="mb-12">
+        <p class="font-mono text-xs uppercase tracking-widest text-violetAccent mb-2">Capabilities</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Technical &amp; Creative Stack</h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="glass-panel rounded-2xl p-6">
+          <h3 class="font-display font-semibold text-white mb-3 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-cyanAccent"></span> Programming &amp; AI
+          </h3>
+          <ul class="space-y-2 text-sm text-zinc-400 font-mono">
+            <li>• C# &amp; Visual Studio</li>
+            <li>• Python</li>
+            <li>• Ollama (Local LLMs)</li>
+            <li>• Roslyn &amp; AssimpNet</li>
+            <li>• WPF / WinUI 3</li>
+          </ul>
+        </div>
+
+        <div class="glass-panel rounded-2xl p-6">
+          <h3 class="font-display font-semibold text-white mb-3 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-violetAccent"></span> Game Production
+          </h3>
+          <ul class="space-y-2 text-sm text-zinc-400 font-mono">
+            <li>• RouteVN Creator</li>
+            <li>• Unity Engine</li>
+            <li>• VRoid 3D Modeling</li>
+            <li>• 2D/3D Hybrid Pipelines</li>
+            <li>• itch.io Publishing</li>
+          </ul>
+        </div>
+
+        <div class="glass-panel rounded-2xl p-6">
+          <h3 class="font-display font-semibold text-white mb-3 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-amberAccent"></span> Design &amp; Hardware
+          </h3>
+          <ul class="space-y-2 text-sm text-zinc-400 font-mono">
+            <li>• Movie &amp; Game Posters</li>
+            <li>• Geometric Brand Marks</li>
+            <li>• UI/UX Prototyping</li>
+            <li>• PC System Assembly</li>
+            <li>• Hardware Diagnostics</li>
+          </ul>
+        </div>
+
+        <div class="glass-panel rounded-2xl p-6">
+          <h3 class="font-display font-semibold text-white mb-3 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Narrative &amp; Languages
+          </h3>
+          <ul class="space-y-2 text-sm text-zinc-400 font-mono">
+            <li>• Light Novel Authoring</li>
+            <li>• English (Fluent)</li>
+            <li>• Tamil (Native/Heritage)</li>
+            <li>• Japanese (Conversational)</li>
+            <li>• Chinese (Conversational)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Engineering & Creative Trajectory -->
+    <section id="roadmap" class="max-w-6xl mx-auto px-6 py-20 border-t border-white/5">
+      <div class="mb-12">
+        <p class="font-mono text-xs uppercase tracking-widest text-amberAccent mb-2">Trajectory</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Academic &amp; Builder Roadmap</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="glass-panel rounded-2xl p-6 border-l-2 border-l-cyanAccent">
+          <span class="font-mono text-xs text-cyanAccent">PHASE 01 // FOUNDATIONS</span>
+          <h3 class="font-display text-lg font-bold text-white mt-2 mb-2">Engineering &amp; Core Languages</h3>
+          <p data-editable class="text-sm text-zinc-400 leading-relaxed">
+            First-year undergraduate engineering coursework (Python, Physics, BEEE, Heritage of Tamils) paired with intensive mastery of C# in Visual Studio.
+          </p>
+        </div>
+
+        <div class="glass-panel rounded-2xl p-6 border-l-2 border-l-violetAccent">
+          <span class="font-mono text-xs text-violetAccent">PHASE 02 // SHIP &amp; SCALE</span>
+          <h3 class="font-display text-lg font-bold text-white mt-2 mb-2">Class-Kz &amp; Local AI Training</h3>
+          <p data-editable class="text-sm text-zinc-400 leading-relaxed">
+            Releasing the Adio visual novel on itch.io, advancing Chronicles of Akasha past Chapter 13, and scaling Unity + local LLM training workflows on RTX hardware.
+          </p>
+        </div>
+
+        <div class="glass-panel rounded-2xl p-6 border-l-2 border-l-amberAccent">
+          <span class="font-mono text-xs text-amberAccent">PHASE 03 // LONG-TERM VISION</span>
+          <h3 class="font-display text-lg font-bold text-white mt-2 mb-2">Interactive Worlds &amp; Narrative Direction</h3>
+          <p data-editable class="text-sm text-zinc-400 leading-relaxed">
+            Uniting software architecture, multilingual fluency (EN/JA/ZH), and mythic historical storytelling—aiming toward premier narrative game studios.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact / Footer -->
+    <footer id="contact" class="max-w-6xl mx-auto px-6 py-20 border-t border-white/10">
+      <div class="glass-panel rounded-3xl p-8 sm:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+        <div>
+          <span class="font-mono text-xs text-cyanAccent uppercase tracking-wider">Open for Collaborations &amp; Commissions</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-2">Connect with Kevin Zack P</h2>
+          <p class="text-zinc-400 text-sm mt-2 max-w-md">
+            Interested in software architecture, indie game dev, custom poster commissions via KZ POSTERS, or narrative world-building? Reach out below.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-3">
+          <a href="https://instagram.com" target="_blank" rel="noreferrer" class="px-4 py-2.5 rounded-xl bg-obsidian border border-border hover:border-amberAccent text-sm font-mono text-zinc-200 transition-colors">
+            Instagram // KZ POSTERS
+          </a>
+          <a href="https://x.com" target="_blank" rel="noreferrer" class="px-4 py-2.5 rounded-xl bg-obsidian border border-border hover:border-cyanAccent text-sm font-mono text-zinc-200 transition-colors">
+            X // @KZ_POSTERS
+          </a>
+          <a href="https://itch.io" target="_blank" rel="noreferrer" class="px-4 py-2.5 rounded-xl bg-obsidian border border-border hover:border-violetAccent text-sm font-mono text-zinc-200 transition-colors">
+            itch.io // Class-Kz
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500 font-mono">
+        <p>© 2026 Kevin Zack P • Class-Kz &amp; KZ POSTERS. All rights reserved.</p>
+        <div class="flex items-center gap-3">
+          <button id="toggle-edit-btn" onclick="toggleEditMode()" class="px-3 py-1.5 rounded bg-card border border-border text-zinc-300 hover:border-cyanAccent transition-colors">
+            ✎ Quick Customize Text
+          </button>
+          <button id="copy-html-btn" onclick="copyUpdatedText()" class="hidden px-3 py-1.5 rounded bg-cyanAccent text-obsidian font-semibold">
+            Copy Updated Bio
+          </button>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Project Detail Modal -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="glass-panel max-w-lg w-full rounded-2xl p-6 sm:p-8 relative border border-white/15">
+      <button onclick="closeModal()" class="absolute top-5 right-5 text-zinc-400 hover:text-white font-mono text-sm">✕ ESC</button>
+      <span id="modal-tag" class="font-mono text-xs text-cyanAccent uppercase tracking-wider"></span>
+      <h3 id="modal-title" class="font-display text-2xl font-bold text-white mt-1 mb-3"></h3>
+      <p id="modal-body" class="text-sm text-zinc-300 leading-relaxed mb-5"></p>
+      <div id="modal-specs" class="p-4 rounded-xl bg-obsidian/80 border border-white/5 font-mono text-xs text-zinc-400 space-y-1.5"></div>
+    </div>
+  </div>
+
+  <script>
+    // Category Filtering
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => {
+          b.classList.remove('bg-white', 'text-obsidian', 'font-semibold');
+          b.classList.add('bg-card', 'text-zinc-400', 'border', 'border-border');
+        });
+        btn.classList.add('bg-white', 'text-obsidian', 'font-semibold');
+        btn.classList.remove('bg-card', 'text-zinc-400', 'border', 'border-border');
+
+        const filter = btn.dataset.filter;
+        projectCards.forEach(card => {
+          if (filter === 'all' || card.dataset.category === filter) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // Modal Data
+    const modalData = {
+      kzomni: {
+        tag: 'Software Architecture Blueprint',
+        title: 'KzOmni Engine',
+        body: 'Designed as an offline-first AI co-creator suite for game developers. KzOmni Engine bridges local LLM inference via Ollama with real-time C# syntax analysis (Roslyn) and 3D model inspection (AssimpNet) inside a native Windows desktop interface.',
+        specs: [
+          'Stack: C#, WPF / WinUI 3, Ollama API, Roslyn Compiler SDK',
+          '3D Pipeline: AssimpNet mesh validation for Unity & Godot',
+          'Privacy & Speed: 100% offline inference without cloud latency'
+        ]
+      },
+      adio: {
+        tag: 'Visual Novel Production',
+        title: 'Adio — Campus Narrative',
+        body: 'Developed under Class-Kz using RouteVN Creator’s visual node architecture. Combines expressive 2D sprite illustration for protagonist Adio with customized 3D VRoid characters like Ichika for rapid scene staging.',
+        specs: [
+          'Engine: RouteVN Creator (Node-based visual scripting)',
+          'Art Direction: 2D hero sprites + VRoid 3D supporting cast',
+          'Distribution: Planned debut on itch.io'
+        ]
+      },
+      classkz: {
+        tag: 'Independent Game Studio',
+        title: 'Class-Kz',
+        body: 'Solo game development studio established to ship narrative-driven games and experimental tools. Built around a pragmatic indie rollout strategy: launching on itch.io first and reinvesting revenue into Steam publishing.',
+        specs: [
+          'Identity: Geometric monogram encoded with founder initials',
+          'Focus: Visual novels, Unity systems, and narrative design',
+          'Status: Active development'
+        ]
+      },
+      posters: {
+        tag: 'Visual Identity & Key Art',
+        title: 'KZ POSTERS',
+        body: 'Graphic design label specializing in dramatic lighting, bold typography, and key art compositions for films, video games, and original characters across Instagram and X.',
+        specs: [
+          'Deliverables: Movie posters, game covers, character key art',
+          'Channels: Instagram & X (@KZ POSTERS)',
+          'Style: High-contrast editorial & cinematic framing'
+        ]
+      },
+      akasha: {
+        tag: 'Original Fantasy Light Novel',
+        title: 'Chronicles of Akasha',
+        body: 'Set in the intricate world of Akasha, the story follows Aaron Zack, Lily Zack, and Queen Scarlett Zack as rival factions—the Heptarete and the Heptamartia—reshape the realm’s balance of power.',
+        specs: [
+          'Progress: 12 Chapters completed; Chapter 13 actively drafting',
+          'Core Cast: Aaron Zack, Lily Zack, Queen Scarlett Zack',
+          'Factions: The Heptarete vs. The Heptamartia'
+        ]
+      }
+    };
+
+    function openModal(key) {
+      const data = modalData[key];
+      if (!data) return;
+      document.getElementById('modal-tag').textContent = data.tag;
+      document.getElementById('modal-title').textContent = data.title;
+      document.getElementById('modal-body').textContent = data.body;
+      document.getElementById('modal-specs').innerHTML = data.specs.map(s => `<div>• ${s}</div>`).join('');
+      const modal = document.getElementById('project-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('project-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    // Quick Customize Mode
+    let editMode = false;
+    function toggleEditMode() {
+      editMode = !editMode;
+      document.body.classList.toggle('editable-active', editMode);
+      const editables = document.querySelectorAll('[data-editable]');
+      editables.forEach(el => {
+        el.contentEditable = editMode;
+      });
+      const btn = document.getElementById('toggle-edit-btn');
+      const copyBtn = document.getElementById('copy-html-btn');
+      btn.textContent = editMode ? '✓ Done Editing' : '✎ Quick Customize Text';
+      copyBtn.classList.toggle('hidden', !editMode);
+    }
+
+    function copyUpdatedText() {
+      const texts = Array.from(document.querySelectorAll('[data-editable]'))
+        .map(el => el.innerText.trim())
+        .join('\n\n');
+      navigator.clipboard.writeText(texts);
+      const copyBtn = document.getElementById('copy-html-btn');
+      copyBtn.textContent = 'Copied!';
+      setTimeout(() => { copyBtn.textContent = 'Copy Updated Bio'; }, 1800);
+    }
+  </script>
+</body>
+</html>
